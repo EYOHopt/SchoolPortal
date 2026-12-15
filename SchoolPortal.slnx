@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SchoolPortal.Api/SchoolPortal.Api.csproj" />
+  <Project Path="SchoolPortal.Business/SchoolPortal.Business.csproj" />
+  <Project Path="SchoolPortal.Data/SchoolPortal.Data.csproj" />
+  <Project Path="SchoolPortal.Models/SchoolPortal.Models.csproj" />
+</Solution>
