@@ -15,6 +15,8 @@ public class CourseController: ControllerBase
         new Course { Id = 3, Code = "MTH201", Title = "Linear Algebra", Units = 2 } 
     };
 
+        private static int _nextId = 4;
+
       [HttpGet]
     public IActionResult GetAllCourses()
     {
@@ -48,7 +50,7 @@ public class CourseController: ControllerBase
 
         var course = new Course
         {
-            Id = Courses.Count == 0 ? 1 : Courses.Max(c => c.Id) + 1,
+            Id = _nextId++,
             Code = code,
             Title = request.Title.Trim(),
             Units = request.Units
@@ -57,6 +59,46 @@ public class CourseController: ControllerBase
         Courses.Add(course);
 
         return CreatedAtAction(nameof(GetCourseById), new { id = course.Id }, ToResponse(course));
+    }
+
+        [HttpPut("{id:int}")]
+    public IActionResult UpdateCourse(int id, UpdateCourseRequest request)
+    {
+        var course = Courses.FirstOrDefault(c => c.Id == id);
+
+        if (course is null)
+        {
+            return NotFound(new { Message = $"Course {id} was not found." });
+        }
+
+        var code = request.Code.Trim().ToUpper();
+
+        var codeTaken = Courses.Any(c => c.Code == code && c.Id != id);
+        if (codeTaken)
+        {
+            return Conflict(new { Message = $"A course with code {code} already exists." });
+        }
+
+        course.Code = code;
+        course.Title = request.Title.Trim();
+        course.Units = request.Units;
+
+        return Ok(ToResponse(course));
+    }
+
+        [HttpDelete("{id:int}")]
+    public IActionResult DeleteCourse(int id)
+    {
+        var course = Courses.FirstOrDefault(c => c.Id == id);
+
+        if (course is null)
+        {
+            return NotFound(new { Message = $"Course {id} was not found." });
+        }
+
+        Courses.Remove(course);
+
+        return NoContent();
     }
 
     private static CourseResponse ToResponse(Course course)
