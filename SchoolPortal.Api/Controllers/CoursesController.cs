@@ -35,6 +35,30 @@ public class CourseController: ControllerBase
         return Ok(ToResponse(course));
     }
 
+        [HttpPost]
+    public IActionResult CreateCourse(CreateCourseRequest request)
+    {
+        var code = request.Code.Trim().ToUpper();
+
+        var codeTaken = Courses.Any(c => c.Code == code);
+        if (codeTaken)
+        {
+            return Conflict(new { Message = $"A course with code {code} already exists." });
+        }
+
+        var course = new Course
+        {
+            Id = Courses.Count == 0 ? 1 : Courses.Max(c => c.Id) + 1,
+            Code = code,
+            Title = request.Title.Trim(),
+            Units = request.Units
+        };
+
+        Courses.Add(course);
+
+        return CreatedAtAction(nameof(GetCourseById), new { id = course.Id }, ToResponse(course));
+    }
+
     private static CourseResponse ToResponse(Course course)
     {
         return new CourseResponse
