@@ -32,5 +32,5 @@ student and lecturer records, course registration, results and GPA.
 ## Progress
 
 - [x] Phase 1: Solution setup, layers, Swagger, status endpoint
-- [ ] Phase 2: Courses
+- [x] Phase 2: Courses (in-memory CRUD with validation)
 - [ ] Phase 3: SQL Server and Entity Framework Core
