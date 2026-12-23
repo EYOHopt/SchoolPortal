@@ -6,13 +6,13 @@ namespace SchoolPortal.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class CourseController: ControllerBase
+public class CoursesController: ControllerBase
 {
     private static readonly List<Course> Courses = new List<Course>
     {
        new Course { Id = 1, Code = "CSC201", Title = "Data Structures", Units = 3 },
-        new Course { Id = 2, Code = "CSC205", Title = "Database Systems", Units = 3 },
-        new Course { Id = 3, Code = "MTH201", Title = "Linear Algebra", Units = 2 } 
+       new Course { Id = 2, Code = "CSC205", Title = "Database Systems", Units = 3 },
+       new Course { Id = 3, Code = "MTH201", Title = "Linear Algebra", Units = 2 } 
     };
 
         private static int _nextId = 4;
